@@ -1,7 +1,7 @@
 "use strict";
 const el = id => document.getElementById(id);
 const base = cards.map(c => c.base);
-const key = "dm-sky-striker.ratios.v1";
+const key = "dm-sky-striker.ratios.v1" + (document.body.dataset.variant || "");
 const limits = cards.map(c => [52340444,32807846,18144506].includes(c.id) ? 1 : 3);
 function parseCounts(text) {
   if (typeof text !== "string" || text.length !== cards.length || !/^[0-3]+$/.test(text)) return null;
@@ -77,7 +77,7 @@ el("export").onclick = () => {
   }
   lines.push("!side","");
   const url = URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain"}));
-  const a = document.createElement("a"); a.href = url; a.download = "DM-Sky-Striker.ydk"; a.click();
+  const a = document.createElement("a"); a.href = url; a.download = document.body.dataset.variant ? "DM-Sky-Striker-Elfnote.ydk" : "DM-Sky-Striker.ydk"; a.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };
 render();
