@@ -2,6 +2,8 @@
 
 **Engineering delivery plan · 2 December 2026**
 
+See the [Sharjah Finance and Dubai Holding source findings](gulfbid-bnc-source-findings.html).
+
 Deliver the entire acquisition and contractor experience in one production release across all six GCC markets. The Bahrain hospital renovation and the Kuwait municipal works package are end-to-end acceptance cases within the full delivery.
 
 Use the [source research and baseline query](gcc-construction-tender-acquisition.html) for the official notices, access evidence and six-country starting counts. This plan covers implementation through ongoing operation. Estimates assume one engineer with part-time Arabic procurement review, existing project access, and usable source permissions. Access negotiations and procurement lead times can run independently.

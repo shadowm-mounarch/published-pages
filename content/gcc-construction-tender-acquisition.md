@@ -2,6 +2,8 @@
 
 **Decision brief for Mahmoud Sharif Ata · 2 December 2026 · Six GCC countries**
 
+See the [Sharjah Finance and Dubai Holding source findings](gulfbid-bnc-source-findings.html).
+
 Acquire new construction packages and recover existing records in one release covering all six GCC countries, historic notices and authorized private feeds. Use the source-by-source evidence below to build each integration and measure its contribution to open inventory.
 
 ## 1. Where GulfBid starts
