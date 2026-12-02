@@ -1,0 +1,40 @@
+/* Airmail stationery for the warm-up buying guide. */
+@media screen {
+  .document-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: none;
+    background: var(--card);
+    border-top: 6px solid transparent;
+    border-image: repeating-linear-gradient(125deg, #14545c 0 14px, #f5ead7 14px 27px, #b54f33 27px 41px, #f5ead7 41px 54px) 6;
+  }
+  .document-intro h1 { max-width: 15ch; line-height: 1.01; }
+  .deck { max-width: 58ch; }
+  .document-intro .eyebrow, .prose th { font-family: ui-monospace, Consolas, monospace; }
+  .prose th { background: #174f55; color: #fffaf1; }
+  .prose tbody tr:nth-child(even) { background: var(--soft); }
+  .prose td:nth-child(2), .prose td:nth-child(3) { font-variant-numeric: tabular-nums; }
+  .prose h3 { padding-top: 20px; border-top: 1px dashed var(--muted); }
+  .prose table { width: 100%; }
+  .prose a { text-underline-offset: 3px; }
+}
+@media screen and (min-width: 1050px) {
+  .document-intro::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 9%;
+    top: 25%;
+    width: clamp(150px, 16vw, 215px);
+    aspect-ratio: 1.5;
+    border: 3px solid #e7c99e;
+    outline: 1px solid #265058;
+    outline-offset: 6px;
+    background: linear-gradient(35deg, transparent 49%, #d8c0a1 50%, transparent 51%) left top / 51% 100% no-repeat,
+                linear-gradient(-35deg, transparent 49%, #d8c0a1 50%, transparent 51%) right top / 51% 100% no-repeat,
+                linear-gradient(155deg, #2b656a, #173e49);
+    box-shadow: 10px 13px 0 var(--soft);
+    transform: rotate(-9deg);
+  }
+}

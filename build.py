@@ -16,12 +16,13 @@ MD = MarkdownIt('commonmark', {'html': False, 'linkify': False}).enable('table')
 BASE = 'https://shadowm-mounarch.github.io/published-pages/'
 
 
-def shell(title, description, body, document=False):
+def shell(title, description, body, document=False, stylesheet=''):
+    extra_css = f'<link rel="stylesheet" href="assets/{escape(stylesheet, quote=True)}">' if stylesheet else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · The Reading Room</title><meta name="description" content="{escape(description, quote=True)}">
 <meta name="color-scheme" content="light dark"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<link rel="stylesheet" href="assets/style.css">{extra_css}<script src="assets/site.js" defer></script></head>
 <body class="{'document-page' if document else 'index-page'}"><a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>The Reading Room<small>MAHMOUD SHARIF ATA</small></span></a>
 <div class="header-right"><span class="edition">An independent collection</span><button class="theme" type="button" aria-label="Switch color theme">◐</button></div></header>
@@ -72,7 +73,9 @@ def document(item, source):
 <div class="document-tools"><button type="button" data-copy>Copy page link ↗</button><button type="button" data-print>Print / save PDF</button><a href="sources/{item['slug']}.md" download>Download Markdown ↓</a></div></div>
 <div class="reading-layout"><aside class="contents"><details open><summary>ON THIS PAGE</summary><nav aria-label="Document contents">{''.join(toc)}</nav></details><div class="side-note">A place to return to.<br>Read, follow the sources,<br>keep the useful parts.</div></aside>
 <article class="prose">{soup}</article></div><div class="endnote"><span aria-hidden="true">✳</span> End of document <a href="./">Explore the collection ↗</a></div></main>'''
-    return shell(item['title'], item['summary'], body, True)
+    stylesheet = f'{item["slug"]}.css'
+    return shell(item['title'], item['summary'], body, True,
+                 stylesheet if (ROOT / 'assets' / stylesheet).is_file() else '')
 
 
 def build():

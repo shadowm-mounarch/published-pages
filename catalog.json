@@ -19,5 +19,12 @@
     "category": "Product design",
     "summary": "Two short screens turn a company's work, specialties and markets into a useful first Home feed. Includes bilingual copy, ranking decisions and release criteria.",
     "date": "2026-12-02"
+  },
+  {
+    "slug": "email-warm-up-tools",
+    "title": "The price of warming an inbox",
+    "category": "Email infrastructure",
+    "summary": "Ten email warm-up tools compared by price, package and daily capacity. See what changes on the bill when ten inboxes go from 20 to 30 messages a day.",
+    "date": "2026-12-02"
   }
 ]
