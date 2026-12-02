@@ -12,5 +12,12 @@
     "category": "Minecraft modding",
     "summary": "How Dead Siege factions trade, recruit survivors, move refugees, and fight over settlements. Includes operator commands and simulation design.",
     "date": "2026-11-23"
+  },
+  {
+    "slug": "gulfbid-home-onboarding",
+    "title": "GulfBid Home and first-run onboarding",
+    "category": "Product design",
+    "summary": "Two short screens turn a company's work, specialties and markets into a useful first Home feed. Includes bilingual copy, ranking decisions and release criteria.",
+    "date": "2026-12-02"
   }
 ]
