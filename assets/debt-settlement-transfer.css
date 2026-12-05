@@ -1,0 +1,5 @@
+.prose, .document-intro h1, .document-intro .deck, .contents nav { direction: rtl; text-align: right; }
+.document-intro h1, .prose h2 { font-family: "Traditional Arabic", Georgia, serif; line-height: 1.4; letter-spacing: normal; }
+.prose p[dir=rtl] { font-family: Tahoma, Arial, sans-serif; font-size: 1.13rem; line-height: 2; }
+.prose h2 { margin-block-end: .55em; }
+@media print { .prose p[dir=rtl] { font-size: 12pt; line-height: 1.75; } }
