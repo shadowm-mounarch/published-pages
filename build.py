@@ -64,6 +64,16 @@ def document(item, source):
         if letters and sum('\u0600' <= c <= '\u06ff' for c in letters) / len(letters) > .8:
             p['dir'] = 'rtl'
             p['lang'] = 'ar'
+    video_id = item.get('drive_video_id')
+    if video_id:
+        if not re.fullmatch(r'[a-zA-Z0-9_-]{10,100}', video_id):
+            raise ValueError(f'Invalid Drive video ID for {item["slug"]}')
+        player = soup.new_tag('iframe', attrs={
+            'class': 'episode-player', 'title': item['title'] + ' — English video',
+            'src': f'https://drive.google.com/file/d/{video_id}/preview',
+            'allow': 'fullscreen', 'allowfullscreen': '', 'loading': 'lazy',
+        })
+        soup.select_one('h2').insert_after(player)
     minutes = max(1, math.ceil(len(re.findall(r'\S+', source)) / 220))
     links = len(soup.select('a[href^="https://"],a[href^="http://"]'))
     stats = f'{minutes} min read <span>·</span> {links} linked references' if links else f'{minutes} min read'

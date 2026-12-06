@@ -54,5 +54,13 @@
     "category": "Islamic sources",
     "summary": "دراسة فقهية في قرضٍ قدره أربعون ألف جنيه، وأثر الاتفاق على خمسة عشر ألفًا في حق الدائن عند وصول مئة وخمسين ألفًا إلى حسابه.",
     "date": "2026-12-05"
+  },
+  {
+    "slug": "animated-dns-experiment",
+    "title": "Teaching DNS with an animated host",
+    "category": "Video production",
+    "summary": "An experiment in making a DNS lookup visible, from the first static board to a talking host with a voice chosen by ear.",
+    "date": "2026-12-06",
+    "drive_video_id": "1mEAhq4X6qAnlOXLTH_akXPdCfmc2E6wy"
   }
 ]
