@@ -64,15 +64,17 @@ def document(item, source):
         if letters and sum('\u0600' <= c <= '\u06ff' for c in letters) / len(letters) > .8:
             p['dir'] = 'rtl'
             p['lang'] = 'ar'
-    video_id = item.get('drive_video_id')
-    if video_id:
-        if not re.fullmatch(r'[a-zA-Z0-9_-]{10,100}', video_id):
-            raise ValueError(f'Invalid Drive video ID for {item["slug"]}')
-        player = soup.new_tag('iframe', attrs={
-            'class': 'episode-player', 'title': item['title'] + ' — English video',
-            'src': f'https://drive.google.com/file/d/{video_id}/preview',
-            'allow': 'fullscreen', 'allowfullscreen': '', 'loading': 'lazy',
+    if video := item.get('video_asset'):
+        if not re.fullmatch(r'[a-z0-9-]+', video):
+            raise ValueError(f'Invalid video asset for {item["slug"]}')
+        player = soup.new_tag('video', attrs={
+            'class': 'episode-player', 'aria-label': item['title'] + ' — English video',
+            'src': f'assets/{video}.mp4', 'poster': f'assets/{video}-poster.jpg',
+            'controls': '', 'playsinline': '', 'preload': 'metadata',
         })
+        player.append(soup.new_tag('track', attrs={
+            'kind': 'captions', 'srclang': 'en', 'label': 'English', 'src': f'assets/{video}.vtt',
+        }))
         soup.select_one('h2').insert_after(player)
     minutes = max(1, math.ceil(len(re.findall(r'\S+', source)) / 220))
     links = len(soup.select('a[href^="https://"],a[href^="http://"]'))

@@ -4,6 +4,8 @@
 
 Type a name into a browser, press Enter, and a page opens. The host’s first question is the one the film spends two minutes answering: how did the browser know where to go? [Watch the English cut on Google Drive](https://drive.google.com/file/d/1mEAhq4X6qAnlOXLTH_akXPdCfmc2E6wy/view).
 
+The alternate cut keeps the same English recording and lip sync, with translated diagrams and right-to-left Egyptian Arabic subtitles. [Watch the Arabic-visual edition on Google Drive](https://drive.google.com/file/d/1TDYsy7YZi9zscVIE2Ty58HhJoTUh4czJ/view).
+
 ## What we borrowed from the reference
 
 We studied a vertical explainer about how code runs. Its presenter starts large enough for a raised eyebrow to carry the joke. When the lesson gets more involved, she moves into the lower-left corner and leaves the board to the diagrams. We used that handoff for a different subject and drew an original host with navy hair, twin silver clips, and an ivory pullover.
